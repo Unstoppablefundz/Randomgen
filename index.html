@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Random Photo Generator</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0f0f1a;
+      color: #e0e0ff;
+      font-family: system-ui, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin: 0;
+      text-shadow: 0 0 20px #a78bfa44;
+    }
+    #photo {
+      width:  90vw;
+      max-width: 800px;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px #00000088;
+      background: #222;
+      transition: transform 0.4s ease;
+    }
+    #photo:hover {
+      transform: scale(1.03);
+    }
+    button {
+      padding: 1rem 2.2rem;
+      font-size: 1.3rem;
+      background: linear-gradient(45deg, #7c3aed, #c084fc);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px #00000066;
+      transition: all 0.3s;
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px #00000088;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    .info {
+      font-size: 0.95rem;
+      opacity: 0.7;
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Random Photo Generator</h1>
+
+  <img id="photo" src="https://picsum.photos/800/600?random=1" alt="Random beautiful photo">
+
+  <button onclick="generateNewPhoto()">New Photo</button>
+
+  <p class="info">
+    Click the button to get a new high-quality random photo.<br>
+    Every image comes from <a href="https://picsum.photos/" style="color:#c084fc">Lorem Picsum</a> — free & HTTPS only.<br>
+    Host this on GitHub Pages — completely free & automatic HTTPS.
+  </p>
+
+  <script>
+    function generateNewPhoto() {
+      const img = document.getElementById("photo");
+      // Add timestamp / cache-buster so browser fetches new image
+      const size = `\( {img.clientWidth || 800}/ \){img.clientHeight || 600}`;
+      img.src = `https://picsum.photos/\( {size}? \){Date.now()}`;
+    }
+  </script>
+
+</body>
+</html>
